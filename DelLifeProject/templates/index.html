@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Del life - Physics Hub</title>
+    <style>
+        /* CSS styling section - makes the website look clean and modern */
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f172a; color: #f1f5f9; margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 40px; padding: 20px 0; border-bottom: 1px solid #334155; }
+        header h1 { color: #3b82f6; margin: 0; font-size: 2.5rem; }
+        header p { color: #94a3b8; margin-top: 5px; }
+        
+        /* Upload box styles */
+        .upload-section { background: #1e293b; padding: 25px; border-radius: 12px; margin-bottom: 40px; border: 1px solid #334155; text-align: center; }
+        input[type="file"], button { padding: 12px 20px; font-size: 15px; margin: 10px; border-radius: 6px; }
+        input[type="file"] { background: #334155; color: #f1f5f9; border: 1px solid #475569; }
+        button { background-color: #2563eb; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #1d4ed8; }
+
+        /* Creates two side-by-side columns on big screens */
+        .content-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        @media (max-width: 768px) { .content-layout { grid-template-columns: 1fr; } }
+        
+        .section-title { color: #3b82f6; border-bottom: 2px solid #334155; padding-bottom: 8px; margin-bottom: 20px; }
+        
+        /* Grid layout for images */
+        .formula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .formula-card { background: #1e293b; border-radius: 8px; overflow: hidden; border: 1px solid #334155; }
+        .formula-card img { width: 100%; height: auto; display: block; background: white; }
+        .formula-card p { padding: 12px; margin: 0; font-size: 14px; text-align: center; color: #cbd5e1; }
+
+        /* List layout for PDFs */
+        .pdf-list { display: flex; flex-direction: column; gap: 12px; }
+        .pdf-item { background: #1e293b; padding: 15px; border-radius: 8px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; }
+        .pdf-name { font-size: 14px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+        .download-btn { background: #059669; color: white; text-decoration: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .download-btn:hover { background: #047857; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Website Header -->
+        <header>
+            <h1>∇ Del life</h1>
+            <p>Your Ultimate Physics Formula & Document Repository</p>
+        </header>
+
+        <!-- Upload Form Box -->
+        <div class="upload-section">
+            <h3>Upload Physics Resource (Image or PDF)</h3>
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <input type="file" name="physics_file" required>
+                <button type="submit">Upload to Del life</button>
+            </form>
+        </div>
+
+        <!-- Main Display Layout Split into Two Sections -->
+        <div class="content-layout">
+            
+            <!-- Left Side: Formula Sheets Grid (Images) -->
+            <div>
+                <h2 class="section-title">🧮 Physics Formulas & Diagrams</h2>
+                {% if formulas %}
+                    <div class="formula-grid">
+                        {% for img in formulas %}
+                            <div class="formula-card">
+                                <img src="{{ url_for('static', filename='dellife/Formulas/' + img) }}" alt="Physics Formula">
+                                <p>{{ img }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: #64748b; font-style: italic;">No formula sheets uploaded yet.</p>
+                {% endif %}
+            </div>
+
+            <!-- Right Side: Textbooks & PDFs List -->
+            <div>
+                <h2 class="section-title">📄 Textbooks & PDFs</h2>
+                {% if pdfs %}
+                    <div class="pdf-list">
+                        {% for pdf in pdfs %}
+                            <div class="pdf-item">
+                                <span class="pdf-name" title="{{ pdf }}">📕 {{ pdf }}</span>
+                                <a class="download-btn" href="{{ url_for('static', filename='dellife/PDFs/' + pdf) }}" target="_blank">View / Open</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: #64748b; font-style: italic;">No PDF documents uploaded yet.</p>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
